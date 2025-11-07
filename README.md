@@ -1,97 +1,150 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+📱 Project Overview
 
-# Getting Started
+This project is a simple Todo List app built using React Native and Redux Toolkit.
+It demonstrates how to manage application state globally using Redux, including adding, toggling, deleting, and filtering todos.
+The goal of this lab was to practice connecting React Native components to a Redux store, debugging with Redux DevTools, and understanding the Redux data flow.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+⚙️ Features
 
-## Step 1: Start Metro
+➕ Add new todos
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+ Toggle todo completion state
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+ Delete existing todos
 
-```sh
-# Using npm
-npm start
+ Filter todos by All, Active, or Completed
 
-# OR using Yarn
-yarn start
-```
+ State managed globally with Redux Toolkit
 
-## Step 2: Build and run your app
+ Redux DevTools integration for state inspection and debugging
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Redux Structure
 
-### Android
+Store:
 
-```sh
-# Using npm
-npm run android
+Configured using configureStore from Redux Toolkit in src/store/index.js.
 
-# OR using Yarn
-yarn android
-```
+Combines all slices (currently todosSlice).
 
-### iOS
+DevTools enabled for debugging.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Slice:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Located in src/store/todosSlice.js.
 
-```sh
-bundle install
-```
+Contains:
 
-Then, and every time you update your native dependencies, run:
+addTodo – Adds a new todo item
 
-```sh
-bundle exec pod install
-```
+toggleTodo – Marks a todo as completed or active
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+deleteTodo – Removes a todo from the list
 
-```sh
-# Using npm
-npm run ios
+setFilter – Filters todos based on completion state
 
-# OR using Yarn
-yarn ios
-```
+Component Connection:
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+useSelector() used to read state from the store.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+useDispatch() used to send actions from the UI to Redux.
 
-## Step 3: Modify your app
+All Redux logic connected in TodoListScreen.js.
 
-Now that you have successfully run the app, let's make changes!
+ Redux Flow
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+User interacts with UI (e.g., clicks “Add Todo”).
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Component dispatches an action (e.g., addTodo).
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Reducer in todosSlice updates the state in the Redux store.
 
-## Congratulations! :tada:
+React re-renders the component with the updated todo list.
 
-You've successfully run and modified your React Native App. :partying_face:
+ Testing and Debugging
 
-### Now what?
+Run the app using:
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+npx react-native run-android
 
-# Troubleshooting
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+or
 
-# Learn More
+npx react-native run-ios
 
-To learn more about React Native, take a look at the following resources:
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Open React Native Debugger (port 8081).
+
+Verify Redux state updates in the Redux tab after each action.
+
+Ensure UI matches the updated Redux state (todos appear, toggle, or delete correctly).
+ Screenshots Required
+
+All Todos View (complete list)
+
+Active Todos View (incomplete only)
+
+Completed Todos View
+
+Redux DevTools showing state tree
+
+🗂️ Project Structure
+src/
+ ├── screens/
+ │    └── TodoListScreen.js
+ ├── store/
+ │    ├── index.js
+ │    └── todosSlice.js
+App.js
+
+ Technologies Used
+
+React Native
+
+Redux Toolkit
+
+React Redux Hooks (useSelector, useDispatch)
+
+React Native Vector Icons
+
+React Native Debugger / Redux DevTools
+
+🚀 How to Run the Project
+
+Install dependencies
+
+npm install
+
+
+Start Metro bundler
+
+npx react-native start
+
+
+Run the app
+
+npx react-native run-android
+
+
+or
+
+npx react-native run-ios
+
+
+Open React Native Debugger
+
+Make sure it’s listening on port 8081.
+
+Enable “Debug JS Remotely” in your app.
+
+Check Redux tab to inspect actions and state.
+
+🧩 Sample Todos (Initial State)
+[
+  { id: 1, text: 'Learn Redux', completed: false },
+  { id: 2, text: 'Complete Lab 6', completed: true },
+  { id: 3, text: 'Submit report', completed: false }
+]
+
+📖 Learning Reflection
+
+This lab helped me understand how Redux makes state management easier and more predictable in React Native apps. By using Redux Toolkit, I learned how to simplify boilerplate code and structure a clean data flow. Using Redux DevTools also improved my debugging skills and gave me better insight into how actions and reducers interact to update state in real time.

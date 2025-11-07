@@ -1,0 +1,15 @@
+Repository URL: [your-github-repo-url]
+Student Name:Yash Kumar
+Student ID: n01714110
+Lab: CPAN 213 - Lab 6
+Date: November 6, 2025
+
+Redux Features Implemented:
+
+✅ Todo slice with addTodo, toggleTodo, deleteTodo, and setFilter actions
+
+⚙️ Store configuration using Redux Toolkit
+
+🔄 Connected TodoListScreen component with useSelector and useDispatch hooks
+
+🔍 Implemented filter functionality (All, Active, Completed)

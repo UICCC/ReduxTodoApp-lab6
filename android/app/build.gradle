@@ -78,6 +78,7 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.reduxtodoapp"
+
     defaultConfig {
         applicationId "com.reduxtodoapp"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -85,6 +86,7 @@ android {
         versionCode 1
         versionName "1.0"
     }
+
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -93,6 +95,7 @@ android {
             keyPassword 'android'
         }
     }
+
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
@@ -117,3 +120,14 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+/**
+ * ✅ React Native Vector Icons configuration
+ * This ensures the MaterialIcons (and any other fonts) are bundled with your app.
+ */
+project.ext.vectoricons = [
+    iconFontNames: [ 'MaterialIcons.ttf' ] // Add more icon fonts here if needed
+]
+
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
+    
